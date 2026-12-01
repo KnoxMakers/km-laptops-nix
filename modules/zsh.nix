@@ -29,7 +29,7 @@
       speed-canada = "iperf3 -c speedtest.mtl2.ca.leaseweb.net -p 5201-5210 && ping -U -c 10 speedtest.mtl2.ca.leaseweb.net";
 
       # Rebuild switch NixOS from the latest commit on GitHub
-      rebuild = "sudo nixos-rebuild switch --refresh --flake 'github:KnoxMakers/km-laptops-nix#${config.networking.hostName}'";
+      rebuild = "sudo systemctl start secrets-zip-sync.service && sudo nixos-rebuild switch --refresh --flake 'github:KnoxMakers/km-laptops-nix#${config.networking.hostName}'";
 
     };
   };

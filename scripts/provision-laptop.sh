@@ -9,17 +9,14 @@
 #
 # Not on the laptop yet? Pipe it:
 #   curl -fsSL https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/scripts/provision-laptop.sh | sudo bash -s -- KM-Laptop-02
-#
-# Why this is shorter than the readme: the flake already sets
-# nix.settings.experimental-features, so instead of editing
-# /etc/nixos/configuration.nix and doing a throwaway nixos-rebuild just to turn
-# flakes on, we turn them on for this single invocation via NIX_CONFIG. From
-# the first successful switch onwards the flake itself keeps them enabled.
+
 set -euo pipefail
 
 FLAKE="${KM_FLAKE:-github:KnoxMakers/km-laptops-nix}"
 RAW_FLAKE_NIX="https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/flake.nix"
 NIX_CONFIG_VALUE="experimental-features = nix-command flakes"
+SECRETS_URL="${KM_SECRETS_URL:-http://static.km/secrets.zip}"
+SECRETS_DIR="${KM_SECRETS_DIR:-/etc/nixos/secrets}"
 
 say()  { printf '%s\n' "$*"; }
 warn() { printf 'warning: %s\n' "$*" >&2; }
@@ -27,16 +24,18 @@ die()  { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 usage() {
   cat <<'EOF'
-Usage: provision-laptop.sh [--force] [<laptop-name>]
+Usage: provision-laptop.sh [--force] [--skip-secrets] [<laptop-name>]
 
 Provisions this machine from the KM-Laptops-Nix flake.
 
-  <laptop-name>  hostname as it appears in the repo (default: this machine's
-                 current hostname)
-  -f, --force    skip the pre-flight checks and switch anyway
-  -h, --help     show this help
+  <laptop-name>   hostname as it appears in the repo (default: this machine's
+                  current hostname)
+  -f, --force     skip the pre-flight checks and switch anyway
+      --skip-secrets  don't download/extract the secrets bundle
+  -h, --help      show this help
 
 Set KM_FLAKE to use a different flake ref (e.g. a branch).
+Set KM_SECRETS_URL / KM_SECRETS_DIR to override the secrets bundle location.
 EOF
 }
 
@@ -54,15 +53,78 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 force=0
+skip_secrets=0
 host=""
 for arg in "$@"; do
   case $arg in
-    -f|--force) force=1 ;;
-    -h|--help)  usage; exit 0 ;;
-    -*)         die "unknown option: $arg" ;;
-    *)          [ -z "$host" ] || die "only one laptop name, please"; host=$arg ;;
+    -f|--force)     force=1 ;;
+    --skip-secrets) skip_secrets=1 ;;
+    -h|--help)      usage; exit 0 ;;
+    -*)             die "unknown option: $arg" ;;
+    *)              [ -z "$host" ] || die "only one laptop name, please"; host=$arg ;;
   esac
 done
+
+# -------------------------------------------------------------- secrets ----
+# Done first: the rest of the provision (and the config we're about to switch
+# to) expects the secrets to already be on disk.
+fetch() {
+  # fetch <url> <dest-file>
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 3 --connect-timeout 15 -o "$2" -- "$1"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -T 15 -t 3 -O "$2" -- "$1"
+  else
+    die "neither curl nor wget is available to download $1"
+  fi
+}
+
+unzip_to() {
+  # unzip_to <zip> <dir>
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -oq "$1" -d "$2"
+  elif command -v nix-shell >/dev/null 2>&1; then
+    KM_ZIP=$1 KM_DEST=$2 nix-shell -p unzip \
+      --run 'unzip -oq "$KM_ZIP" -d "$KM_DEST"'
+  elif command -v nix >/dev/null 2>&1; then
+    NIX_CONFIG="$NIX_CONFIG_VALUE" nix run nixpkgs#unzip -- -oq "$1" -d "$2"
+  else
+    die "no unzip available (and no nix to fetch one) - install unzip and re-run"
+  fi
+}
+
+if [ "$skip_secrets" -eq 1 ]; then
+  warn "--skip-secrets: not touching $SECRETS_DIR"
+else
+  say "==> fetching secrets from $SECRETS_URL"
+
+  old_umask=$(umask)
+  umask 077
+  install -d -m 700 -o root -g root "$SECRETS_DIR"
+
+  tmpdir=$(mktemp -d)
+  trap 'rm -rf "$tmpdir"' EXIT
+  zip=$tmpdir/secrets.zip
+
+  if ! fetch "$SECRETS_URL" "$zip"; then
+    die "couldn't download $SECRETS_URL - are you on the KM network?"
+  fi
+  [ -s "$zip" ] || die "$SECRETS_URL gave us an empty file"
+
+  say "==> extracting to $SECRETS_DIR"
+  unzip_to "$zip" "$SECRETS_DIR" \
+    || die "couldn't extract $SECRETS_URL into $SECRETS_DIR"
+
+  chown -R root:root "$SECRETS_DIR"
+  # files 600; directories need the search bit to be usable, so 700
+  find "$SECRETS_DIR" -type d -exec chmod 700 {} +
+  find "$SECRETS_DIR" ! -type d -exec chmod 600 {} +
+
+  rm -rf "$tmpdir"
+  trap - EXIT
+  umask "$old_umask"
+  say "==> secrets in place (root:root, 600)"
+fi
 
 # ------------------------------------------------------------ preflight -----
 [ -e /etc/NIXOS ] || die "this doesn't look like NixOS (/etc/NIXOS is missing)"

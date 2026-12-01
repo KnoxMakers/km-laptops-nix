@@ -5,6 +5,7 @@
     ./flatpak.nix
     ./plasma6.nix
     ./zsh.nix
+    ./secrets-zip-sync.nix
     ./home-manager.nix
     ../users/km-admin.nix
     ../users/km-user.nix
@@ -133,6 +134,11 @@
   networking.firewall = {
     enable = true;
     allowPing = true;
+  };
+
+  ### SECRETS ZIP SYNC ###
+  services.secretsZipSync = {
+    enable = true;
   };
 
   # Enable Avahi for local network discovery.
