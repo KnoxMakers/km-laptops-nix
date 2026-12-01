@@ -8,7 +8,7 @@
 #   sudo ./scripts/provision-laptop.sh --force KM-Laptop-02
 #
 # Not on the laptop yet? Pipe it:
-#   curl -fsSL https://raw.githubusercontent.com/codyjamestechnical/KM-Laptops-Nix/main/scripts/provision-laptop.sh | sudo bash -s -- KM-Laptop-02
+#   curl -fsSL https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/scripts/provision-laptop.sh | sudo bash -s -- KM-Laptop-02
 #
 # Why this is shorter than the readme: the flake already sets
 # nix.settings.experimental-features, so instead of editing
@@ -17,8 +17,8 @@
 # the first successful switch onwards the flake itself keeps them enabled.
 set -euo pipefail
 
-FLAKE="${KM_FLAKE:-github:codyjamestechnical/KM-Laptops-Nix}"
-RAW_FLAKE_NIX="https://raw.githubusercontent.com/codyjamestechnical/KM-Laptops-Nix/main/flake.nix"
+FLAKE="${KM_FLAKE:-github:KnoxMakers/km-laptops-nix}"
+RAW_FLAKE_NIX="https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/flake.nix"
 NIX_CONFIG_VALUE="experimental-features = nix-command flakes"
 
 say()  { printf '%s\n' "$*"; }

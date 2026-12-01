@@ -39,7 +39,7 @@ Install NixOS with the standard installer:
 Once you're booted into the fresh install, run this on the laptop:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/codyjamestechnical/KM-Laptops-Nix/main/scripts/provision-laptop.sh | sudo bash -s -- KM-Laptop-02
+curl -fsSL https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/scripts/provision-laptop.sh | sudo bash -s -- KM-Laptop-02
 ```
 
 Replace `KM-Laptop-02` with the name you used in step 1. If you leave it off,
@@ -50,7 +50,7 @@ config actually defines a root filesystem, and then runs:
 
 ```bash
 sudo NIX_CONFIG='experimental-features = nix-command flakes' \
-  nixos-rebuild switch --refresh --flake 'github:codyjamestechnical/KM-Laptops-Nix#KM-Laptop-02'
+  nixos-rebuild switch --refresh --flake 'github:KnoxMakers/km-laptops-nix#KM-Laptop-02'
 ```
 
 The laptop should now be configured as a Knox Makers Laptop and be ready to use.
@@ -118,7 +118,7 @@ Run:
 
 ```bash
 sudo NIX_CONFIG='experimental-features = nix-command flakes' \
-  nixos-rebuild switch --refresh --flake 'github:codyjamestechnical/KM-Laptops-Nix#KM-Laptop-02'
+  nixos-rebuild switch --refresh --flake 'github:KnoxMakers/km-laptops-nix#KM-Laptop-02'
 ```
 
 Replace "KM-Laptop-02" with the hostname of this laptop. `/etc/nixos` is left
@@ -138,6 +138,6 @@ untouched; the flake is the only source of truth.
   survives rebuilds. Install NixOS with a password on `kmadmin` or you'll have
   no working admin login afterwards.
 - **Updates** are automatic: `modules/core-config.nix` points
-  `system.autoUpgrade` at `github:codyjamestechnical/KM-Laptops-Nix#<hostname>`
+  `system.autoUpgrade` at `github:KnoxMakers/km-laptops-nix#<hostname>`
   hourly, with a missed run caught on next boot. That's why the hostname has to
   match the folder name and the `flake.nix` entry.

@@ -186,7 +186,7 @@
   # Pulls the latest config straight from GitHub every hour.
   system.autoUpgrade = {
     enable = true;
-    flake = "github:codyjamestechnical/KM-Laptops-Nix#${config.networking.hostName}";
+    flake = "github:KnoxMakers/km-laptops-nix#${config.networking.hostName}";
     dates = "hourly";
     randomizedDelaySec = "10min";
     allowReboot = false;
