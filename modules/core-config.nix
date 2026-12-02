@@ -76,28 +76,11 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Install system packages.
+  # Install system packages. PLEASE ADD COMMAND LINE TOOLS IN modules/zsh.nix
   environment.systemPackages = with pkgs; [
     (callPackage ../packages/freecad.nix { }) # install FreeCAD from AppImage
     kdePackages.kate
-    git
-    wget
-    dua
-    htop
-    dig
-    eza
-    pwgen
-    helix
-    vim
-    openssl
-    lsd
-    bat
-    zip
-    unzip
-    cifs-utils
     superfile
-    pv
-    iperf3
     bazaar
   ];
 
