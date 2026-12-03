@@ -5,7 +5,6 @@
 
   # Command Line Tools. PLEASE ADD NON-COMMAND LINE TOOLS IN ./modules/core-config.nix
   environment.systemPackages = with pkgs; [
-    neofetch 
     nnn # terminal file manager
 
     # archives
