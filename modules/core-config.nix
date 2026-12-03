@@ -21,14 +21,17 @@
   # Enable Bluetooth.
   hardware.bluetooth.enable = true;
 
-  # WiFi SSID & Password.
+  # Setup KM WiFi SSID & Password.
   networking.networkmanager = {
     enable = true;
 
     ensureProfiles = {
       profiles.km-wifi = {
+        environmentFiles = [
+          "/etc/nixos/secrets/km-wifi-pw.env"
+        ];
         connection = {
-          id = "km";
+          id = "KM-WiFi";
           type = "wifi";
           autoconnect = true;
         };
@@ -40,21 +43,11 @@
 
         wifi-security = {
           key-mgmt = "wpa-psk";
-
-          # Do not store psk in the generated profile;
-          # request it from the secret agent instead.
+          psk = "$KM_WIFI_PSK";
           psk-flags = 1;
         };
       };
 
-      secrets.entries = [
-        {
-          matchId = "km";
-          matchSetting = "802-11-wireless-security";
-          key = "psk";
-          file = "/etc/nixos/secrets/km-wifi-pw";
-        }
-      ];
     };
   };
 
