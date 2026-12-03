@@ -1,4 +1,4 @@
-{ config, inputs, lib, ... }:
+{ config, inputs, pkgs, lib, ... }:
 
 {
   # Setup KM WiFi SSID & Password.
