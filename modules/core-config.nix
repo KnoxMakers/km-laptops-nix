@@ -5,6 +5,7 @@
     ./flatpak.nix
     ./plasma6.nix
     ./zsh.nix
+    ./km-wifi.nix
     ./secrets-zip-sync.nix
     ./home-manager.nix
     ../users/km-admin.nix
@@ -21,47 +22,8 @@
   # Enable Bluetooth.
   hardware.bluetooth.enable = true;
 
-  # Setup KM WiFi SSID & Password.
-  networking.networkmanager = {
-    enable = true;
-
-    ensureProfiles = {
-      environmentFiles = [
-        "/etc/nixos/secrets/km-wifi-pw.env"
-      ];
-
-      profiles.km-wifi = {
-        connection = {
-          id = "km-wifi";
-          type = "wifi";
-          uuid = "f1d9d39a-bb18-48c4-961c-f15836a75b67";
-          autoconnect = true;
-        };
-
-        wifi = {
-          mode = "infrastructure";
-          ssid = "km";
-        };
-
-        wifi-security = {
-          key-mgmt = "wpa-psk";
-          psk = "$KM_WIFI_PSK";
-          psk-flags = 0;
-        };
-
-        ipv4 = {
-          method = "auto";
-        };
-
-        ipv6 = {
-          addr-gen-mode = "stable-privacy";
-          method = "auto";
-        };
-
-      };
-
-    };
-  };
+  # Enable NetworkManager.
+  networking.networkmanager.enable = true;
 
   # Set Timezone.
   time.timeZone = "America/New_York";
