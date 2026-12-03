@@ -31,7 +31,7 @@
           "/etc/nixos/secrets/km-wifi-pw.env"
         ];
         connection = {
-          id = "KM-WiFi";
+          id = "km-wifi";
           type = "wifi";
           autoconnect = true;
         };
@@ -44,7 +44,6 @@
         wifi-security = {
           key-mgmt = "wpa-psk";
           psk = "$KM_WIFI_PSK";
-          psk-flags = 1;
         };
       };
 
