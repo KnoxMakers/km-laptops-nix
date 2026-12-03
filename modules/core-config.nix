@@ -26,10 +26,11 @@
     enable = true;
 
     ensureProfiles = {
+      environmentFiles = [
+        "/etc/nixos/secrets/km-wifi-pw.env"
+      ];
+
       profiles.km-wifi = {
-        environmentFiles = [
-          "/etc/nixos/secrets/km-wifi-pw.env"
-        ];
         connection = {
           id = "km-wifi";
           type = "wifi";
