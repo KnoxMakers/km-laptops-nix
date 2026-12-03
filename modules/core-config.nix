@@ -40,11 +40,13 @@
         wifi = {
           mode = "infrastructure";
           ssid = "km";
+          security = "802-11-wireless-security";
         };
 
         wifi-security = {
           key-mgmt = "wpa-psk";
           psk = "$KM_WIFI_PSK";
+          psk-flags = 0;
         };
       };
 
