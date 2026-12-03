@@ -34,13 +34,13 @@
         connection = {
           id = "km-wifi";
           type = "wifi";
+          uuid = "f1d9d39a-bb18-48c4-961c-f15836a75b67";
           autoconnect = true;
         };
 
         wifi = {
           mode = "infrastructure";
           ssid = "km";
-          security = "802-11-wireless-security";
         };
 
         wifi-security = {
@@ -48,6 +48,16 @@
           psk = "$KM_WIFI_PSK";
           psk-flags = 0;
         };
+
+        ipv4 = {
+          method = "auto";
+        };
+
+        ipv6 = {
+          addr-gen-mode = "stable-privacy";
+          method = "auto";
+        };
+
       };
 
     };
