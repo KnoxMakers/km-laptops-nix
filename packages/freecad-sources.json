@@ -9,8 +9,8 @@
     "owner": "KnoxMakers",
     "repo": "KM-FreeCAD",
     "branch": "main",
-    "rev": "89443038054727fe30b2a57b1ea0660c65faee84",
-    "hash": "sha256-lLP8oHNBPPNJCAxL5rzPSX4WH9x7zbWPcVjgAI9QCEs="
+    "rev": "ba99717b0394ce2c07833e4685674977aafb817a",
+    "hash": "sha256-4vlBaNJVAX6CAH82rcOsLvm30W1dJhcwJ36km5fIDuk="
   },
   "addons": {
     "OpenTheme": {
