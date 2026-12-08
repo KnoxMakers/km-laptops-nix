@@ -179,7 +179,7 @@ fi
 
 # ------------------------------------------------------------- provision ----
 say "==> nixos-rebuild switch --refresh --flake $FLAKE#$host"
-NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild switch --refresh --flake "$FLAKE#$host"
+NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild --refresh --flake "$FLAKE#$host" && reboot
 
 if [ "$(uname -n)" = "$host" ]; then
   say "==> hostname is $host"
