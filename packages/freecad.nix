@@ -1,6 +1,6 @@
 { lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, }:
 let
-  pname = "freecad";
+  pname = "freecad-1.1";
 
   # All versions, revisions, and hashes live in freecad-sources.json so they
   # can be bumped automatically by scripts/update-freecad.sh (run manually or
@@ -120,7 +120,7 @@ appimageTools.wrapType2 {
     install -Dm555 ${launcher} $out/bin/freecad
 
     install -Dm444 ${appimageContents}/org.freecad.FreeCAD.desktop -t $out/share/applications
-    install -Dm444 ${appimageContents}/org.freecad.FreeCAD.svg -t $out/share/icons/hicolor/scalable/apps
+    install -Dm444 ../assets/freecad-blue.svg -t $out/share/icons/hicolor/scalable/apps
     substituteInPlace $out/share/applications/org.freecad.FreeCAD.desktop \
       --replace-fail 'Exec=AppRun' 'Exec=freecad'
   '';
