@@ -46,6 +46,7 @@
   # Install system packages. PLEASE ADD COMMAND LINE TOOLS IN modules/zsh.nix
   environment.systemPackages = with pkgs; [
     (callPackage ../packages/freecad.nix { }) # install FreeCAD from AppImage
+    (callPackage ../packages/freecad-old.nix { })
     kdePackages.kate
     superfile
     bazaar
