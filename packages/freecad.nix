@@ -1,4 +1,4 @@
-{ lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, writeText, }:
+{ lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, }:
 let
   pname = "freecad";
 
@@ -59,16 +59,11 @@ let
   digits = s: lib.head (builtins.match "([0-9]+).*" s);
   versionedDir = "v${digits (lib.versions.major version)}-${digits (lib.versions.minor version)}";
 
-  # FreeCAD reads this template only when creating a user's first user.cfg;
-  # existing profiles and their subsequent changes are left untouched.
+  # Seed first-run preferences before FreeCAD starts. SaveAndRestore expects
+  # both files to exist during its initialization; FreeCAD otherwise writes
+  # system.cfg only on shutdown. Existing user.cfg files are never replaced.
   defaultUserConfig = ./freecad-defaults/user.cfg;
-
-  # --set-config is multitoken, so putting it directly before "$@" could make
-  # FreeCAD consume a filename as another config value. A response file avoids
-  # that ambiguity while still allowing normal command-line arguments.
-  defaultUserConfigResponse = writeText "freecad-user-parameter-template.response" ''
-    --set-config UserParameterTemplate=${defaultUserConfig}
-  '';
+  defaultSystemConfig = ./freecad-defaults/system.cfg;
 
   # Launcher that syncs the addons into the per-user Mod directory, then execs
   # the real (AppImage-wrapped) FreeCAD sitting next to it as .freecad-wrapped.
@@ -118,8 +113,36 @@ let
       sync_mod_dir "$base/Mod"
     fi
 
+    config_base="''${XDG_CONFIG_HOME:-$HOME/.config}/FreeCAD"
+    config_dir="$config_base"
+
+    # Match FreeCAD's profile selection: a valid FREECAD_USER_HOME is used
+    # as-is; otherwise use the newest existing versioned profile, or the
+    # legacy directory when no versioned profile exists.
+    if [ -n "''${FREECAD_USER_HOME:-}" ] && [ -d "''${FREECAD_USER_HOME}" ]; then
+      config_dir="''${FREECAD_USER_HOME}"
+    elif [ ! -d "$config_base" ]; then
+      config_dir="$config_base/${versionedDir}"
+    else
+      existing_config="$(find "$config_base" -mindepth 1 -maxdepth 1 -type d -name 'v[0-9]*-[0-9]*' -print | sort -V | tail -n 1)"
+      if [ -n "$existing_config" ]; then
+        config_dir="$existing_config"
+      fi
+    fi
+
+    # SaveAndRestore chmods both files during startup, before FreeCAD has
+    # necessarily written them. Seed missing files only; never overwrite a
+    # user's existing configuration.
+    mkdir -p "$config_dir"
+    if [ ! -e "$config_dir/user.cfg" ]; then
+      cp --no-preserve=mode,ownership ${defaultUserConfig} "$config_dir/user.cfg"
+    fi
+    if [ ! -e "$config_dir/system.cfg" ]; then
+      cp --no-preserve=mode,ownership ${defaultSystemConfig} "$config_dir/system.cfg"
+    fi
+
     here="$(dirname "$(readlink -f "$0")")"
-    exec "$here/.freecad-wrapped" --response-file ${defaultUserConfigResponse} "$@"
+    exec "$here/.freecad-wrapped" "$@"
   '';
 in
 appimageTools.wrapType2 {
