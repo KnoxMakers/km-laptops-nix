@@ -1,4 +1,4 @@
-{ lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, }:
+{ lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, writeText, }:
 let
   pname = "freecad";
 
@@ -59,6 +59,17 @@ let
   digits = s: lib.head (builtins.match "([0-9]+).*" s);
   versionedDir = "v${digits (lib.versions.major version)}-${digits (lib.versions.minor version)}";
 
+  # FreeCAD reads this template only when creating a user's first user.cfg;
+  # existing profiles and their subsequent changes are left untouched.
+  defaultUserConfig = ./freecad-defaults/user.cfg;
+
+  # --set-config is multitoken, so putting it directly before "$@" could make
+  # FreeCAD consume a filename as another config value. A response file avoids
+  # that ambiguity while still allowing normal command-line arguments.
+  defaultUserConfigResponse = writeText "freecad-user-parameter-template.response" ''
+    --set-config UserParameterTemplate=${defaultUserConfig}
+  '';
+
   # Launcher that syncs the addons into the per-user Mod directory, then execs
   # the real (AppImage-wrapped) FreeCAD sitting next to it as .freecad-wrapped.
   launcher = writeShellScript "freecad-with-km-addons" ''
@@ -108,7 +119,7 @@ let
     fi
 
     here="$(dirname "$(readlink -f "$0")")"
-    exec "$here/.freecad-wrapped" "$@"
+    exec "$here/.freecad-wrapped" --response-file ${defaultUserConfigResponse} "$@"
   '';
 in
 appimageTools.wrapType2 {
