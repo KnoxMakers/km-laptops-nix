@@ -1,6 +1,6 @@
 { lib, appimageTools, fetchurl, fetchFromGitHub, fetchFromGitea, writeShellScript, }:
 let
-  pname = "freecad-1.1";
+  pname = "freecad";
 
   # All versions, revisions, and hashes live in freecad-sources.json so they
   # can be bumped automatically by scripts/update-freecad.sh (run manually or
