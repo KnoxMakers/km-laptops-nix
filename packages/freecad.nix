@@ -120,7 +120,7 @@ appimageTools.wrapType2 {
     install -Dm555 ${launcher} $out/bin/freecad
 
     install -Dm444 ${appimageContents}/org.freecad.FreeCAD.desktop -t $out/share/applications
-    install -Dm444 ../assets/freecad-blue.svg -t $out/share/icons/hicolor/scalable/apps
+    install -Dm444 ${appimageContents}/org.freecad.FreeCAD.svg -t $out/share/icons/hicolor/scalable/apps
     substituteInPlace $out/share/applications/org.freecad.FreeCAD.desktop \
       --replace-fail 'Exec=AppRun' 'Exec=freecad'
   '';
