@@ -1,8 +1,8 @@
 {
   "appimage": {
-    "version": "1.1.1cam+3",
-    "url": "https://github.com/Connor9220/FreeCAD/releases/download/1.1.1cam+3/FreeCAD_1.1.1cam+3-Linux-x86_64-py311.AppImage",
-    "sha256": "f02b81edd6ea5d892dc762a13f806fe7979db32df72c57c0f8f756bf6348f445"
+    "version": "26.3",
+    "url": "https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Linux-x86_64.AppImage",
+    "sha256": "1cirdklqwdnizqp726licmw2z4wlcsd9xx32bzkqq5p4n68q00p2"
   },
   "kmFreecad": {
     "type": "github",
@@ -26,8 +26,8 @@
       "owner": "apebbers",
       "repo": "SaveAndRestore",
       "branch": "main",
-      "rev": "7bb32643023f33c0fa162a892036a69a2e8ea7bb",
-      "hash": "sha256-w58MzkutgPgkiFYiToD/rTfHVFsEQ19JfotZuIuniAA="
+      "rev": "d6a1c185af4e6deb4089017a581bba3db1672258",
+      "hash": "sha256-goVTiGjYFSgcZDdqWdWhLSvjmaLghw9fWEsxFHJnYls="
     },
     "SaveUtils": {
       "type": "github",
