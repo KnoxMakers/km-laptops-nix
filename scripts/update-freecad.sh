@@ -28,9 +28,9 @@ set_pin() {
 }
 
 # --------------------------------------------------------------------------
-# 1. FreeCAD CAM+ AppImage (latest release of Connor9220/FreeCAD)
+# 1. FreeCAD CAM+ AppImage (latest release Freecad/FreeCAD)
 # --------------------------------------------------------------------------
-release=$(gh_api "repos/FreeCAD/FreeCAD/releases")
+release=$(gh_api "repos/FreeCAD/FreeCAD/releases/latest")
 new_version=$(jq -r '.tag_name' <<<"$release")
 new_url=$(jq -r '[.assets[] | select(.name | test("Linux-x86_64.*\\.AppImage$"))][0].browser_download_url' <<<"$release")
 
