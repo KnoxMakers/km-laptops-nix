@@ -28,6 +28,9 @@
   # Set Timezone.
   time.timeZone = "America/New_York";
 
+  # Set users to be immutable.
+  users.mutableUsers = false;
+
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
 
