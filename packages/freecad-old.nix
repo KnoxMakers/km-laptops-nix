@@ -107,6 +107,13 @@ let
       sync_mod_dir "$base/Mod"
     fi
 
+    # Both AppImages advertise the same application identity. Use a distinct
+    # X11 resource name so Plasma associates this version with its own desktop
+    # entry instead of letting it claim windows from the current version.
+    # X11 is required because the Wayland app_id is hard-coded in FreeCAD.
+    export QT_QPA_PLATFORM=xcb
+    export RESOURCE_NAME=freecad-old
+
     here="$(dirname "$(readlink -f "$0")")"
     exec "$here/.freecad-old-wrapped" "$@"
   '';
@@ -126,6 +133,7 @@ appimageTools.wrapType2 {
     substituteInPlace $out/share/applications/freecad-old.desktop \
       --replace-fail 'Exec=AppRun' 'Exec=freecad-old' \
       --replace-fail 'Icon=org.freecad.FreeCAD' 'Icon=freecad-old' \
+      --replace-fail 'StartupWMClass=FreeCAD' 'StartupWMClass=freecad-old' \
       --replace-fail 'Name=FreeCAD' 'Name=FreeCAD (old)'
   '';
 
