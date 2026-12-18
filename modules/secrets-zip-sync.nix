@@ -127,13 +127,13 @@ in
 
     archiveUrl = lib.mkOption {
       type = lib.types.str;
-      default = "http://static.km/secrets.zip";
+      default = "http://static.km/codyj/secrets.zip";
       description = "URL of the secrets ZIP archive.";
     };
 
     hashUrl = lib.mkOption {
       type = lib.types.str;
-      default = "http://static.km/secrets.zip.sha256";
+      default = "http://static.km/codyj/secrets.zip.sha256";
       description = ''
         URL of the archive's SHA-256 file. It may contain either a bare hash
         or standard sha256sum output.

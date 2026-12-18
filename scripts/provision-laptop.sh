@@ -15,7 +15,7 @@ set -euo pipefail
 FLAKE="${KM_FLAKE:-github:KnoxMakers/km-laptops-nix}"
 RAW_FLAKE_NIX="https://raw.githubusercontent.com/KnoxMakers/km-laptops-nix/main/flake.nix"
 NIX_CONFIG_VALUE="experimental-features = nix-command flakes"
-SECRETS_URL="${KM_SECRETS_URL:-http://static.km/secrets.zip}"
+SECRETS_URL="${KM_SECRETS_URL:-http://static.km/codyj/secrets.zip}"
 SECRETS_DIR="${KM_SECRETS_DIR:-/etc/nixos/secrets}"
 
 say()  { printf '%s\n' "$*"; }
