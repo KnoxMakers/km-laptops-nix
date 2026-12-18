@@ -178,14 +178,8 @@ elif [ "${fs_json:-}" = "{}" ]; then
 fi
 
 # ------------------------------------------------------------- provision ----
-say "==> nixos-rebuild switch --refresh --flake $FLAKE#$host"
-NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild --refresh --flake "$FLAKE#$host"
-
-if [ "$(uname -n)" = "$host" ]; then
-  say "==> hostname is $host"
-else
-  warn "hostname is $(uname -n) but the flake configures $host"
-fi
+say "==> nixos-rebuild boot --refresh --flake $FLAKE#$host"
+NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild boot --refresh --flake "$FLAKE#$host"
 
 say ""
 say "Done - this laptop is now $host, managed from the repo."
