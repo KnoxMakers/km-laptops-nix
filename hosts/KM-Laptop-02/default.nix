@@ -1,7 +1,7 @@
 {inputs, config, pkgs, ...}:
 {
   imports = [
-    ../modules/hardware-common.nix
+    ../../modules/hardware-common.nix
   ];
 
   networking.hostName = "KM-Laptop-02"; # must match this folder's name and the flake.nix entry

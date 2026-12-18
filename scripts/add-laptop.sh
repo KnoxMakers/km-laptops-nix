@@ -83,7 +83,7 @@ cat >"hosts/$laptop/default.nix" <<'NIX'
 {inputs, config, pkgs, ...}:
 {
   imports = [
-    ../modules/hardware-common.nix
+    ../../modules/hardware-common.nix
   ];
 
   networking.hostName = "@LAPTOP@"; # must match this folder's name and the flake.nix entry
