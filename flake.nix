@@ -49,6 +49,16 @@
           ./modules/core-config.nix
         ];
       };
+      KM-Laptop-02 = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux"; # match the laptop's architecture (x86_64-linux / aarch64-linux)
+        specialArgs = { inherit inputs; };
+        modules = [
+          nix-flatpak.nixosModules.nix-flatpak
+          nixos-hardware.nixosModules.lenovo-thinkpad-t14s # see https://github.com/NixOS/nixos-hardware
+          ./hosts/KM-Laptop-02
+          ./modules/core-config.nix
+        ];
+      };
     };
   };
 
