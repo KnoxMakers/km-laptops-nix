@@ -165,7 +165,7 @@ fi
 
 # ------------------------------------------------- will this thing boot? ----
 say "==> checking the flake defines a root filesystem for $host (this takes a moment)"
-if ! fs_json=$(NIX_CONFIG="$NIX_CONFIG_VALUE" nix eval --json \
+if ! fs_json=$(NIX_CONFIG="$NIX_CONFIG_VALUE" nix eval --refresh --json \
       "$FLAKE#nixosConfigurations.$host.config.fileSystems"); then
   [ "$force" -eq 1 ] || die "couldn't evaluate $FLAKE#$host - fix the error above, or re-run with --force to try the rebuild anyway"
   warn "couldn't evaluate $FLAKE#$host"
