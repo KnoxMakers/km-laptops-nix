@@ -179,7 +179,7 @@ fi
 
 # ------------------------------------------------------------- provision ----
 say "==> nixos-rebuild switch --refresh --flake $FLAKE#$host"
-NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild --refresh --flake "$FLAKE#$host" && reboot
+NIX_CONFIG="$NIX_CONFIG_VALUE" nixos-rebuild --refresh --flake "$FLAKE#$host"
 
 if [ "$(uname -n)" = "$host" ]; then
   say "==> hostname is $host"
@@ -192,3 +192,30 @@ say "Done - this laptop is now $host, managed from the repo."
 say "Flakes are permanently enabled by the flake config, and core-config.nix"
 say "pulls the latest config from GitHub hourly (system.autoUpgrade)."
 say "Change things in the repo, not on the laptop."
+
+# --------------------------------------------------------------- reboot -----
+say ""
+say "Rebooting in 10 seconds. Press Enter to reboot now, or Esc to cancel."
+for ((seconds=10; seconds>0; seconds--)); do
+  printf '\rRebooting in %2d seconds... ' "$seconds"
+  key=""
+  # Read the controlling terminal so this also works when the script is piped
+  # through bash (in which case stdin is the script itself).
+  if IFS= read -rsn1 -t 1 key </dev/tty; then
+    case $key in
+      ""|$'\n'|$'\r')
+        printf '\n'
+        say "==> rebooting now"
+        exec systemctl reboot
+        ;;
+      $'\e')
+        printf '\n'
+        say "Reboot cancelled."
+        exit 0
+        ;;
+    esac
+  fi
+done
+printf '\n'
+say "==> rebooting"
+exec systemctl reboot
