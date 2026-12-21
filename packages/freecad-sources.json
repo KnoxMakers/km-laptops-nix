@@ -26,8 +26,8 @@
       "owner": "apebbers",
       "repo": "SaveAndRestore",
       "branch": "main",
-      "rev": "d6a1c185af4e6deb4089017a581bba3db1672258",
-      "hash": "sha256-goVTiGjYFSgcZDdqWdWhLSvjmaLghw9fWEsxFHJnYls="
+      "rev": "09a375c8ae9d8bc1aaddd099cca9b633db4c74dd",
+      "hash": "sha256-CNkmrmWuK8k7apvz1Mawk7OBcMEjd7Bx1kGFcpCoyM8="
     },
     "SaveUtils": {
       "type": "github",
